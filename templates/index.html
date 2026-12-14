@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Planner | Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                Student Planner
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/planner">Planner</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/goals">Goals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/nutrition">Nutrition</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/meal-plan">Meal Plan</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <!-- Welcome Section -->
+        <section class="mb-4">
+            <h1 class="fw-bold">Welcome to Student Planner!</h1>
+            <p class="text-muted">
+                Keep track of your academics, goals, and personal well-being.
+            </p>
+        </section>
+
+        <!-- Overview Cards -->
+        <section class="row g-4 mb-5">
+
+            <div class="col-md-4">
+                <div class="card dashboard-card shadow-sm">
+                    <div class="card-body">
+                        <h5>Upcoming Assignments</h5>
+                        <h2 class="text-primary">{{ upcoming_count }}</h2>
+                        <p class="text-muted mb-0">Assignments to complete</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card dashboard-card shadow-sm">
+                    <div class="card-body">
+                        <h5>Active Goals</h5>
+                        <h2 class="text-success">{{ active_goals_count }}</h2>
+                        <p class="text-muted mb-0">Goals currently in progress</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card dashboard-card shadow-sm">
+                    <div class="card-body">
+                        <h5>Completed Tasks</h5>
+                        <h2 class="text-warning">{{ completed_tasks_count }}</h2>
+                        <p class="text-muted mb-0">Tasks completed this week</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+            <!-- Today's Nutrition Summary -->
+            <div class="card shadow-sm border-0 mt-4 mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title mb-0">Today's Nutrition</h5>
+                        <a href="/meal-plan" class="btn btn-outline-primary btn-sm">
+                            View Meal Plan
+                        </a>
+                    </div>
+
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-3">
+                            <h3 class="text-primary">
+                                {{ "%.0f"|format(nutrition_totals.calories) }}
+                            </h3>
+                            <p class="text-muted mb-0">Calories</p>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <h3 class="text-success">
+                                {{ "%.1f"|format(nutrition_totals.protein) }}g
+                            </h3>
+                            <p class="text-muted mb-0">Protein</p>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <h3 class="text-warning">
+                                {{ "%.1f"|format(nutrition_totals.fiber) }}g
+                            </h3>
+                            <p class="text-muted mb-0">Fiber</p>
+                        </div>
+                    </div>
+                </div>
+            </div>      
+        <!-- Main Dashboard Content -->
+        <div class="row g-4">
+
+            <!-- Upcoming Assignments -->
+            <div class="col-lg-7">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h4 class="mb-3">Upcoming Assignments</h4>
+                        {% for assignment in assignments %}
+                            {% if not assignment.completed %}
+                                <div class="assignment-item">
+                                    <h6>{{ assignment.title }}</h6>
+
+                                    <p class="text-muted mb-1">
+                                        {{ assignment.course_name or "Personal Task" }}
+                                    </p>
+
+                                    <small class="text-primary">
+                                        Due {{ assignment.due_date or "No date set" }}
+                                    </small>
+                                </div>
+                            {% endif %}
+                        {% else %}
+                            <p class="text-muted">
+                                No assignments yet. Add your first assignment!
+                            </p>
+                        {% endfor %}
+
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goals -->
+            <div class="col-lg-5">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h4 class="mb-3">My Goals</h4>
+                            {% for goal in goals %}
+                                <div class="border rounded p-3 mb-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">{{ goal.title }}</h6>
+                                            <small class="text-muted">
+                                                Target: {{ goal.target_date or "No date set" }}
+                                            </small>
+                                        </div>
+
+                                        {% if goal.completed %}
+                                            <span class="badge bg-success">Completed</span>
+                                        {% else %}
+                                            <span class="badge bg-warning text-dark">In Progress</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% else %}
+                                <p class="text-muted">No goals yet. Add your first goal!</p>
+                            {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="text-center text-muted py-4">
+        <p>Student Planner &copy; 2026</p>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+</html>

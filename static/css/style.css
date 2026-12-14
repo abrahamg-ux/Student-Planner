@@ -1,0 +1,112 @@
+
+body {
+    background-color: #f5f7fb;
+    font-family: Arial, sans-serif;
+}
+
+.dashboard-card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.2s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.assignment-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.assignment-item:last-child {
+    border-bottom: none;
+}
+
+.navbar-brand {
+    letter-spacing: 0.5px;
+}
+
+.progress {
+    height: 12px;
+    border-radius: 10px;
+}
+/* General page styling */
+body {
+    background-color: #f5f7fb;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* Navigation bar */
+.navbar {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.nav-link {
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: #0d6efd !important;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.card-body {
+    padding: 22px;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    transition: transform 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Form inputs */
+.form-control,
+.form-select {
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+}
+
+/* Page headings */
+h2, h3 {
+    font-weight: 700;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 16px;
+    }
+
+    .container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}

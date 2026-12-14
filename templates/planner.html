@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Academic Planner | Student Planner</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">Student Planner</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/planner">Planner</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/goals">Goals</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/nutrition">Nutrition</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/budget">Budget</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/meal-plan">Meal Plan</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+
+    <h1 class="fw-bold">Academic Planner</h1>
+    <p class="text-muted">
+        Organize your courses, assignments, and upcoming deadlines.
+    </p>
+
+    <div class="row g-4 mt-2">
+
+        <!-- Add Course Form -->
+        <div class="col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <h4 class="mb-3">Add a Course</h4>
+
+                    <form method="POST" action="/planner">
+
+                        <input type="hidden" name="action"
+                               value="add_course">
+
+                        <div class="mb-3">
+                            <label class="form-label">Course Name</label>
+                            <input type="text" name="course_name"
+                                   class="form-control"
+                                   placeholder="e.g. Computer Science"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Class Days</label>
+                            <input type="text" name="days"
+                                   class="form-control"
+                                   placeholder="e.g. Monday, Wednesday">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Start Time</label>
+                            <input type="time" name="start_time"
+                                   class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">End Time</label>
+                            <input type="time" name="end_time"
+                                   class="form-control">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Add Course
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Assignment Form -->
+        <div class="col-lg-7">
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <h4 class="mb-3">Add an Assignment</h4>
+
+                    <form method="POST" action="/planner">
+
+                        <input type="hidden" name="action"
+                               value="add_event">
+
+                        <div class="mb-3">
+                            <label class="form-label">Assignment Title</label>
+                            <input type="text" name="title"
+                                   class="form-control"
+                                   placeholder="e.g. Database Project"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Course</label>
+
+                            <select name="course_id" class="form-select">
+                                <option value="">Personal / Other</option>
+
+                                {% for course in courses %}
+                                    <option value="{{ course.id }}">
+                                        {{ course.course_name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="description"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Assignment details..."></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Due Date</label>
+                            <input type="date" name="due_date"
+                                   class="form-control">
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">
+                            Save Assignment
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Saved Assignments -->
+    <div class="card shadow-sm mt-5">
+        <div class="card-body">
+
+            <h4 class="mb-3">My Assignments</h4>
+
+            {% for assignment in assignments %}
+
+                <div class="assignment-item">
+
+                    <h5>{{ assignment.title }}</h5>
+
+                    <p class="text-muted mb-1">
+                        {{ assignment.course_name or "Personal Task" }}
+                    </p>
+
+                    <p class="mb-1">
+                        {{ assignment.description or "No description" }}
+                    </p>
+
+                    <small class="text-primary">
+                        Due: {{ assignment.due_date or "No date set" }}
+                    </small>
+                    
+                        <div class="mt-2">
+
+                            {% if not assignment.completed %}
+
+                                <form method="POST"
+                                    action="{{ url_for('complete_assignment', event_id=assignment.id) }}"
+                                    class="d-inline">
+
+                                    <button type="submit" class="btn btn-sm btn-success">
+                                        Mark Completed
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <span class="badge bg-success">Completed</span>
+
+                            {% endif %}
+
+                            <form method="POST"
+                                action="{{ url_for('delete_assignment', event_id=assignment.id) }}"
+                                class="d-inline"
+                                onsubmit="return confirm('Are you sure you want to delete this assignment?');">
+
+                                <button type="submit" class="btn btn-sm btn-danger">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+
+                </div>
+
+            {% else %}
+
+                <p class="text-muted">
+                    You haven't added any assignments yet.
+                </p>
+
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>
