@@ -40,9 +40,9 @@ A web-based student organization application built with Python, Flask, SQLite, H
 
    `python app.py`
 
-8. Open your browser and visit:
+   8. Open your browser and visit:
 
-   `http://127.0.0.1:5000/`
+   [Launch Student Planner](http://127.0.0.1:5000/)
 
 ## Database
 
